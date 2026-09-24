@@ -11,7 +11,7 @@ type ShellCopy = {
   privacy: string; terms: string; disclaimer: string; ai: string; impressum: string;
 };
 
-const navRouteKeys: RouteKey[] = ["start", "cases", "support", "legal"];
+const navRouteKeys: RouteKey[] = ["start", "products", "blog", "cases", "support"];
 
 const paths: Record<Locale, Record<RouteKey, string>> = {
   sr: { home:"", start:"pocni", cases:"case-studies", method:"daninihub-metod", products:"proizvodi", dpl:"proizvodi/digitalna-prodaja-lokacije", blog:"blog", newsletter:"newsletter", guestbook:"knjiga-utisaka", support:"support", legal:"legal", health:"zdrav-stil-zivota" },
@@ -32,23 +32,23 @@ const slugToRouteKey: Record<string, RouteKey> = Object.fromEntries(
 
 const copy: Record<Locale,ShellCopy> = {
   sr: {
-    nav:["Počni","Case 01","Podrška","Legal"],
-    footerText:"DaniniNet je operativni Human + AI sistem za pronalaženje, testiranje i izvršavanje tržišnih prilika. Merimo stvarne signale: upit, rezervaciju, uplatu i ponovljenu uplatu.",
-    disclosure:"AI ubrzava istraživanje i izvršenje. Čovek zadržava odluke, odgovornost i potvrdu važnih radnji.",
-    platform:"Sistem", legal:"Legal & Trust", support:"Podrška",
-    privacy:"Privacy / GDPR", terms:"Terms", disclaimer:"Disclaimer", ai:"AI transparentnost", impressum:"Impressum",
+    nav:["Počni","Proizvodi","Blog","Primeri","Podrška"],
+    footerText:"DaniniNet pomaže početnicima sa Balkana da razumeju affiliate marketing, AI alate, digitalne proizvode i SEO kroz praktične korake i realne primere.",
+    disclosure:"Neki linkovi mogu biti affiliate linkovi. Ako preko njih kupiš proizvod ili uslugu, DaniniNet može dobiti proviziju bez dodatnog troška za tebe. AI koristimo kao alat, a važne odluke ostaju na čoveku.",
+    platform:"DaniniNet", legal:"Pravno i poverenje", support:"Podrška",
+    privacy:"Privatnost / GDPR", terms:"Uslovi korišćenja", disclaimer:"Odricanje odgovornosti", ai:"AI transparentnost", impressum:"Impressum",
   },
   de: {
-    nav:["Start","Case 01","Support","Legal"],
-    footerText:"DaniniNet ist ein operatives Human+AI-System, das Marktchancen findet, testet und umsetzt. Gemessen werden reale Signale: Anfrage, Reservierung, Zahlung und Wiederholung.",
-    disclosure:"KI beschleunigt Recherche und Ausführung. Entscheidungen, Verantwortung und Freigaben wichtiger Aktionen bleiben beim Menschen.",
+    nav:["Start","Produkte","Blog","Beispiele","Support"],
+    footerText:"DaniniNet erklärt Affiliate Marketing, KI-Tools, digitale Produkte und SEO in praktischen Schritten und anhand realer Beispiele.",
+    disclosure:"Einige Links können Affiliate-Links sein. Bei einem Kauf kann DaniniNet eine Provision erhalten, ohne Mehrkosten für dich. KI ist ein Werkzeug; wichtige Entscheidungen bleiben beim Menschen.",
     platform:"System", legal:"Legal & Trust", support:"Support",
     privacy:"Privacy / DSGVO", terms:"Terms", disclaimer:"Disclaimer", ai:"KI-Transparenz", impressum:"Impressum",
   },
   en: {
-    nav:["Start","Case 01","Support","Legal"],
-    footerText:"DaniniNet is an operational Human + AI system for finding, testing and executing market opportunities. We measure real signals: inquiry, reservation, payment and repeat payment.",
-    disclosure:"AI accelerates research and execution. Humans retain decisions, responsibility and approval of important actions.",
+    nav:["Start","Products","Blog","Examples","Support"],
+    footerText:"DaniniNet explains affiliate marketing, AI tools, digital products and SEO through practical steps and real examples.",
+    disclosure:"Some links may be affiliate links. DaniniNet may receive a commission at no extra cost to you. AI is used as a tool; important decisions remain human.",
     platform:"System", legal:"Legal & Trust", support:"Support",
     privacy:"Privacy / GDPR", terms:"Terms", disclaimer:"Disclaimer", ai:"AI transparency", impressum:"Imprint",
   },
@@ -77,7 +77,7 @@ export function BrandMark({compact=false}:{compact?:boolean}){
       <span className="absolute left-2 top-3 h-px w-8 rotate-[-18deg] bg-[#b8944d]" />
       <span className="absolute bottom-3 left-2 h-px w-8 rotate-[18deg] bg-[#7db7e8]" />DN
     </span>
-    {!compact && <span><span className="block text-2xl font-semibold tracking-tight">DaniniNet</span><span className="block text-[11px] uppercase tracking-[0.24em] text-[#b9d7f0]">Human + AI · Revenue OS</span></span>}
+    {!compact && <span><span className="block text-2xl font-semibold tracking-tight">DaniniNet</span><span className="block text-[11px] uppercase tracking-[0.18em] text-[#b9d7f0]">Online zarada · AI · Affiliate</span></span>}
   </span>;
 }
 
@@ -102,7 +102,9 @@ export function SiteShell({locale,currentPath,children}:{locale:string;currentPa
         <div><BrandMark/><p className="mt-5 max-w-2xl leading-8">{t.footerText}</p><p className="mt-5 max-w-2xl border-l border-[#b8944d] pl-4 text-sm leading-7 text-slate-400">{t.disclosure}</p></div>
         <div className="grid gap-3 text-sm">
           <Link href={localizedPath(lang,"start")}>{t.nav[0]}</Link>
-          <Link href={localizedPath(lang,"cases")}>{t.nav[1]}</Link>
+          <Link href={localizedPath(lang,"products")}>{t.nav[1]}</Link>
+          <Link href={localizedPath(lang,"blog")}>{t.nav[2]}</Link>
+          <Link href={localizedPath(lang,"cases")}>{t.nav[3]}</Link>
           <Link href={localizedPath(lang,"support")}>{t.support}</Link>
           <Link href={localizedPath(lang,"legal")}>{t.legal}</Link>
           <Link href={legalPath(lang,"impressum")}>{t.impressum}</Link>
@@ -112,7 +114,7 @@ export function SiteShell({locale,currentPath,children}:{locale:string;currentPa
           <Link href={legalPath(lang,"ai-transparentnost")}>{t.ai}</Link>
         </div>
       </div>
-      <div className="border-t border-white/10"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-5 text-xs text-slate-500"><span>© DaniniNet</span><span>Market signal → transaction → evidence</span></div></div>
+      <div className="border-t border-white/10"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-5 text-xs text-slate-500"><span>© DaniniNet</span><span>Koristan sadržaj → poverenje → ponuda → rezultat</span></div></div>
     </footer>
   </main>;
 }
