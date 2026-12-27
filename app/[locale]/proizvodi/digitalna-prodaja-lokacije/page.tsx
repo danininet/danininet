@@ -7,6 +7,7 @@ type Locale = "sr" | "de" | "en";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://danininet.daninihub.com";
 const calijePublicUrl = "https://calije.daninihub.com";
 const checkoutUrl = process.env.NEXT_PUBLIC_GUMROAD_DPL_URL || "https://danininet.gumroad.com/l/nnxnwu";
+const checkoutEnabled = process.env.NEXT_PUBLIC_DPL_CHECKOUT_ENABLED === "true";
 
 const analysisPath: Record<Locale, string> = {
   sr: "/sr/usluge/mini-audit",
@@ -17,12 +18,12 @@ const analysisPath: Record<Locale, string> = {
 const copy = {
   sr: {
     eyebrow: "DaniniNet · kompletan DPL paket",
-    title: "Digitalna prodaja lokacije — kompletan paket materijala, ne samo PDF.",
-    subtitle: "Jedna kupovina mora da isporuči ceo DPL radni paket: glavni PDF vodič, Bonus Pack, checkliste, brief outline, email obrasce, public/private mapu, metrike, disclaimer blokove i AI Dialogue Worksheet.",
+    title: "Digitalna prodaja lokacije — od oglasa do kvalifikovanog upita.",
+    subtitle: "Radni paket za vlasnike lokacija i posrednike: vodič od 158 strana i dodatak od 24 strane sa praktičnim obrascima za predstavljanje lokacije, organizovanje upita i pripremu razgovora sa zainteresovanima. Materijal je na srpskom jeziku.",
     buy: "Kupi kompletan DPL paket — 29 €",
     inside: "Šta je u paketu",
     price: "29 € launch · 49 € regular",
-    note: "Digitalna isporuka preko Gumroad-a mora sadržati kompletan paket fajlova/materijala, ne samo jedan PDF.",
+    note: checkoutEnabled ? "Digitalna isporuka ZIP paketa preko Gumroad-a. Materijal je na srpskom jeziku." : "Paket je pripremljen. Online kupovina još nije dostupna; možete pregledati sadržaj ili poslati upit za individualnu analizu.",
     flow: ["Problem", "Podpitanja", "Gateway", "Brief", "Lead", "Delivery", "Signal"],
     includesTitle: "Kompletan DPL paket uključuje",
     includesIntro: "PDF je glavni vodič, ali proizvod nije samo PDF. Kupac mora dobiti sve operativne materijale potrebne da metod razume i primeni bez lažnih obećanja rezultata.",
@@ -57,12 +58,12 @@ const copy = {
   },
   de: {
     eyebrow: "DaniniNet · komplettes DPL Paket",
-    title: "Digitaler Verkauf von Standorten — komplettes Materialpaket, nicht nur PDF.",
-    subtitle: "Ein Kauf muss das gesamte DPL Arbeitsmaterial liefern: PDF-Leitfaden, Bonus Pack, Checklisten, Brief Outline, E-Mail-Vorlagen, Public/Private Map, Metriken, Disclaimer-Blöcke und AI Dialogue Worksheet.",
+    title: "Standorte digital vermarkten – von der Anzeige zur qualifizierten Anfrage.",
+    subtitle: "Ein Arbeitsleitfaden für Eigentümer und Vermittler: 158 Seiten Leitfaden und 24 Seiten Zusatzmaterial mit Vorlagen zur Standortpräsentation, Anfragebearbeitung und Gesprächsvorbereitung. Das Material ist auf Serbisch.",
     buy: "Komplettes DPL Paket kaufen — 29 €",
     inside: "Paketinhalt",
     price: "29 € Launch · 49 € regulär",
-    note: "Die digitale Lieferung über Gumroad muss das komplette Dateipaket enthalten, nicht nur ein PDF.",
+    note: checkoutEnabled ? "ZIP-Download über Gumroad. Das Material ist auf Serbisch." : "Das Material ist vorbereitet. Der Onlinekauf ist noch nicht verfügbar; Sie können die Inhalte ansehen oder eine individuelle Analyse anfragen.",
     flow: ["Problem", "Rückfragen", "Gateway", "Brief", "Lead", "Delivery", "Signal"],
     includesTitle: "Das komplette DPL Paket enthält",
     includesIntro: "Das PDF ist der Leitfaden, aber das Produkt ist nicht nur PDF. Der Käufer erhält das operative Material zur Anwendung der Methode.",
@@ -93,12 +94,12 @@ const copy = {
   },
   en: {
     eyebrow: "DaniniNet · complete DPL package",
-    title: "Digital Location Sales — complete material package, not just a PDF.",
-    subtitle: "One purchase must deliver the full DPL working package: PDF guide, Bonus Pack, checklists, brief outline, email templates, public/private map, metrics, disclaimer blocks and AI Dialogue Worksheet.",
+    title: "Digital Location Sales — from a listing to a qualified inquiry.",
+    subtitle: "A practical resource for property owners and intermediaries: a 158-page guide and a 24-page workbook for presenting locations, organizing inquiries and preparing conversations. The material is in Serbian.",
     buy: "Buy complete DPL package — 29 €",
     inside: "Package contents",
     price: "29 € launch · 49 € regular",
-    note: "Gumroad delivery must contain the complete file/material package, not only one PDF.",
+    note: checkoutEnabled ? "ZIP download through Gumroad. The material is in Serbian." : "The package is prepared. Online purchases are not yet available; browse the contents or request an individual assessment.",
     flow: ["Problem", "Questions", "Gateway", "Brief", "Lead", "Delivery", "Signal"],
     includesTitle: "The complete DPL package includes",
     includesIntro: "The PDF is the main guide, but the product is not just a PDF. The buyer must receive the full operational material needed to understand and apply the method.",
@@ -141,7 +142,7 @@ function ProductStructuredData({ lang }: { lang: Locale }) {
     brand: { "@type": "Brand", name: "DaniniNet" },
     category: "Digital product package",
     url: productUrl,
-    offers: { "@type": "Offer", url: checkoutUrl, price: "29", priceCurrency: "EUR", availability: "https://schema.org/InStock" },
+    offers: { "@type": "Offer", url: checkoutUrl, price: "29", priceCurrency: "EUR", availability: checkoutEnabled ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" },
   };
   return <script type="application/ld+json" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
@@ -160,7 +161,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             <p className="text-sm uppercase tracking-[0.24em] text-[#d7b46a]">{t.eyebrow}</p>
             <h1 className="mt-5 max-w-4xl text-5xl font-semibold leading-tight tracking-tight md:text-6xl">{t.title}</h1>
             <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-300">{t.subtitle}</p>
-            <div className="mt-9 flex flex-wrap gap-4"><a href={checkoutUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#f7fbff] px-7 py-4 text-sm font-semibold text-[#07142b]">{t.buy}</a><a href="#inside" className="rounded-full border border-white/15 px-7 py-4 text-sm font-medium text-white">{t.inside}</a></div>
+            <div className="mt-9 flex flex-wrap gap-4">{checkoutEnabled ? <a href={checkoutUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#f7fbff] px-7 py-4 text-sm font-semibold text-[#07142b]">{t.buy}</a> : <Link href={analysisPath[lang]} className="rounded-full bg-[#f7fbff] px-7 py-4 text-sm font-semibold text-[#07142b]">{t.analysisCta}</Link>}<a href="#inside" className="rounded-full border border-white/15 px-7 py-4 text-sm font-medium text-white">{t.inside}</a></div>
             <p className="mt-6 rounded-2xl border border-white/10 bg-white/[0.06] p-4 text-sm leading-7 text-slate-300">{t.note}</p>
             <div className="mt-8 grid gap-3 md:grid-cols-7">{t.flow.map((item, index) => <div key={item} className="rounded-2xl border border-white/10 bg-white/[0.05] p-4 text-center"><span className="block text-xs text-[#d7b46a]">0{index + 1}</span><span className="mt-1 block font-semibold text-white">{item}</span></div>)}</div>
           </div>
@@ -179,7 +180,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
 
       <section className="mx-auto max-w-7xl px-6 py-16"><div className="rounded-[2.4rem] border border-black/10 bg-white p-8"><p className="text-sm uppercase tracking-[0.22em] text-[#9a7a38]">Proof</p><h2 className="mt-3 text-4xl font-semibold">{t.proofTitle}</h2><p className="mt-5 max-w-4xl text-lg leading-8 text-[#706a5d]">{t.proofText}</p><a href={calijePublicUrl} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex rounded-full bg-[#07142b] px-6 py-3 text-sm font-semibold text-white">Calije Park Residence</a></div></section>
 
-      <section className="bg-[#07142b] text-white"><div className="mx-auto grid max-w-7xl gap-8 px-6 py-16 lg:grid-cols-[1fr_0.8fr]"><div><h2 className="text-4xl font-semibold">{t.faqTitle}</h2><div className="mt-6 space-y-4">{t.faq.map(([q, a]) => <details key={q} className="rounded-2xl bg-white/[0.06] p-5"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 text-slate-300">{a}</p></details>)}</div><p className="mt-8 leading-8 text-slate-300">{t.disclaimer}</p></div><div className="flex flex-col justify-center gap-4"><a href={checkoutUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#f7fbff] px-7 py-4 text-center text-sm font-semibold text-[#07142b]">{t.buy}</a><Link href={analysisPath[lang]} className="rounded-full border border-white/15 px-7 py-4 text-center text-sm font-medium text-white">{t.analysisCta}</Link></div></div></section>
+      <section className="bg-[#07142b] text-white"><div className="mx-auto grid max-w-7xl gap-8 px-6 py-16 lg:grid-cols-[1fr_0.8fr]"><div><h2 className="text-4xl font-semibold">{t.faqTitle}</h2><div className="mt-6 space-y-4">{t.faq.map(([q, a]) => <details key={q} className="rounded-2xl bg-white/[0.06] p-5"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 text-slate-300">{a}</p></details>)}</div><p className="mt-8 leading-8 text-slate-300">{t.disclaimer}</p></div><div className="flex flex-col justify-center gap-4">{checkoutEnabled && <a href={checkoutUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#f7fbff] px-7 py-4 text-center text-sm font-semibold text-[#07142b]">{t.buy}</a>}<Link href={analysisPath[lang]} className="rounded-full border border-white/15 px-7 py-4 text-center text-sm font-medium text-white">{t.analysisCta}</Link></div></div></section>
     </SiteShell>
   );
 }
