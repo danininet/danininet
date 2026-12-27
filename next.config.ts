@@ -7,12 +7,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
   async redirects() {
     return [
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "danininet.daninihub.com" }],
-        destination: "https://daninihub.com/",
-        permanent: true,
-      },
+      { source: "/", destination: "/sr", permanent: false },
       { source: legacyA, destination: "/:locale/legal/rueckgabe", permanent: true },
       { source: legacyB, destination: "/:locale/legal/rueckgabe", permanent: true },
     ];
