@@ -83,7 +83,10 @@ export function BrandMark({compact=false}:{compact?:boolean}){
 
 export function SiteShell({locale,currentPath,children}:{locale:string;currentPath?:string;children:React.ReactNode}){
   const lang=normalizeLocale(locale); const t=copy[lang];
+  const hubLang=lang==="de"?"de":"sr";
+  const platformLinks=[{label:"DANINI",href:`https://daninihub.com/${hubLang}/`},{label:"AutoDanini",href:`https://autodanini.de/${hubLang}/`},{label:"DANINI Business",href:`https://daninihub.com/${hubLang}/business/`},{label:lang==="de"?"DANINI Akademie":lang==="en"?"DANINI Academy":"DANINI Akademija",href:`https://daninihub.com/${hubLang}/akademija/`},{label:"Čalije",href:`https://daninihub.com/${hubLang}/akademija/#calije-praxis`}];
   return <main className="min-h-screen bg-[#f4efe5] text-[#15130f]">
+    <nav aria-label="DANINI" className="bg-[#0b1c2f] text-[#f8fafc]"><div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-1 px-6 py-2 text-sm font-semibold">{platformLinks.map(({label,href})=><a key={href} href={href} className="py-2 text-[#f8fafc] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffcf40]">{label} ↗</a>)}</div></nav>
     <header className="bg-[#07142b] text-[#f7fbff]">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-6 py-7">
         <Link href={localizedPath(lang,"home")} aria-label="DaniniNet home"><BrandMark /></Link>
