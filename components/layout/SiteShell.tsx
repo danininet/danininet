@@ -14,9 +14,9 @@ type ShellCopy = {
 const navRouteKeys: RouteKey[] = ["start", "products", "blog", "cases", "support"];
 
 const paths: Record<Locale, Record<RouteKey, string>> = {
-  sr: { home:"", start:"pocni", cases:"case-studies", method:"daninihub-metod", products:"proizvodi", dpl:"proizvodi/digitalna-prodaja-lokacije", blog:"blog", newsletter:"newsletter", guestbook:"knjiga-utisaka", support:"support", legal:"legal", health:"zdrav-stil-zivota" },
-  de: { home:"", start:"start", cases:"case-studies", method:"methode", products:"produkte", dpl:"produkte/digitaler-verkauf-von-standorten", blog:"blog", newsletter:"newsletter", guestbook:"gaestebuch", support:"support", legal:"legal", health:"gesund-leben-wasser" },
-  en: { home:"", start:"start", cases:"case-studies", method:"method", products:"products", dpl:"products/digital-location-sales", blog:"blog", newsletter:"newsletter", guestbook:"guestbook", support:"support", legal:"legal", health:"healthy-lifestyle-water" },
+  sr: { home:"", start:"pocni", cases:"case-studies/calije", method:"daninihub-metod", products:"proizvodi", dpl:"proizvodi/digitalna-prodaja-lokacije", blog:"blog", newsletter:"newsletter", guestbook:"knjiga-utisaka", support:"support", legal:"legal", health:"zdrav-stil-zivota" },
+  de: { home:"", start:"start", cases:"case-studies/calije", method:"methode", products:"produkte", dpl:"produkte/digitaler-verkauf-von-standorten", blog:"blog", newsletter:"newsletter", guestbook:"gaestebuch", support:"support", legal:"legal", health:"gesund-leben-wasser" },
+  en: { home:"", start:"start", cases:"case-studies/calije", method:"method", products:"products", dpl:"products/digital-location-sales", blog:"blog", newsletter:"newsletter", guestbook:"guestbook", support:"support", legal:"legal", health:"healthy-lifestyle-water" },
 };
 
 const legalSubPaths: Record<string,string> = {
@@ -63,6 +63,10 @@ function switchLocalePath(currentLocale:Locale,targetLocale:Locale,pathname?:str
   const withoutLocale=["sr","de","en"].includes(parts[0]) ? parts.slice(1) : parts;
   const rest=withoutLocale.join("/");
   if(!rest) return `/${targetLocale}`;
+  if (rest === "case-studies") return `/${targetLocale}/case-studies/calije`;
+  if (rest.startsWith("case-studies/calije")) return `/${targetLocale}/case-studies/calije`;
+  if (rest.startsWith("blog/")) return `/${targetLocale}/${rest}`;
+  if (["usluge/mini-audit","services/mini-audit","usluge/opportunity-map","services/opportunity-map"].includes(rest)) return `/${targetLocale}/${targetLocale === "sr" ? "usluge" : "services"}/${rest.split("/").pop()}`;
   if(rest.startsWith("legal/")){
     const sub=rest.split("/").slice(1).join("/");
     if(legalSubPaths[sub]) return `/${targetLocale}/legal/${legalSubPaths[sub]}`;
@@ -71,13 +75,13 @@ function switchLocalePath(currentLocale:Locale,targetLocale:Locale,pathname?:str
 }
 function legalPath(lang:Locale,sub:string){return `/${lang}/legal/${sub}`;}
 
-export function BrandMark({compact=false}:{compact?:boolean}){
+export function BrandMark({compact=false,locale="sr"}:{compact?:boolean;locale?:Locale}){
   return <span className="flex items-center gap-3">
     <span className="relative grid h-12 w-12 place-items-center overflow-hidden rounded-xl border border-[#8db6d8]/40 bg-white/5 text-sm font-bold text-[#e7f3ff]">
       <span className="absolute left-2 top-3 h-px w-8 rotate-[-18deg] bg-[#b8944d]" />
       <span className="absolute bottom-3 left-2 h-px w-8 rotate-[18deg] bg-[#7db7e8]" />DN
     </span>
-    {!compact && <span><span className="block text-2xl font-semibold tracking-tight">DaniniNet</span><span className="block text-[11px] uppercase tracking-[0.18em] text-[#b9d7f0]">Online zarada · AI · Affiliate</span></span>}
+    {!compact && <span><span className="block text-2xl font-semibold tracking-tight">DaniniNet</span><span className="block text-[11px] uppercase tracking-[0.18em] text-[#b9d7f0]">{locale==="de"?"Digitales Geschäft · KI · Affiliate":locale==="en"?"Digital business · AI · Affiliate":"Digitalno poslovanje · AI · Affiliate"}</span></span>}
   </span>;
 }
 
@@ -89,8 +93,8 @@ export function SiteShell({locale,currentPath,children}:{locale:string;currentPa
     <nav aria-label="DANINI" className="bg-[#0b1c2f] text-[#f8fafc]"><div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-1 px-6 py-2 text-sm font-semibold">{platformLinks.map(({label,href})=><a key={href} href={href} className="py-2 text-[#f8fafc] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffcf40]">{label} ↗</a>)}</div></nav>
     <header className="bg-[#07142b] text-[#f7fbff]">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-6 py-7">
-        <Link href={localizedPath(lang,"home")} aria-label="DaniniNet home"><BrandMark /></Link>
-        <nav className="flex flex-wrap items-center gap-5 text-sm text-slate-300" aria-label="Main navigation">
+        <Link href={localizedPath(lang,"home")} aria-label={lang==="de"?"DaniniNet Startseite":lang==="en"?"DaniniNet home":"DaniniNet početna"}><BrandMark locale={lang} /></Link>
+        <nav className="flex flex-wrap items-center gap-5 text-sm text-slate-300" aria-label={lang==="de"?"Hauptnavigation":lang==="en"?"Main navigation":"Glavna navigacija"}>
           {t.nav.map((label,index)=><Link key={label} href={localizedPath(lang,navRouteKeys[index])}>{label}</Link>)}
           <span className="mx-1 h-4 w-px bg-white/15" />
           <Link href={switchLocalePath(lang,"sr",currentPath)} hrefLang="sr">SR</Link>
@@ -102,7 +106,7 @@ export function SiteShell({locale,currentPath,children}:{locale:string;currentPa
     {children}
     <footer className="bg-[#07142b] text-slate-300">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 lg:grid-cols-[1.3fr_.7fr]">
-        <div><BrandMark/><p className="mt-5 max-w-2xl leading-8">{t.footerText}</p><p className="mt-5 max-w-2xl border-l border-[#b8944d] pl-4 text-sm leading-7 text-slate-400">{t.disclosure}</p></div>
+        <div><BrandMark locale={lang}/><p className="mt-5 max-w-2xl leading-8">{t.footerText}</p><p className="mt-5 max-w-2xl border-l border-[#b8944d] pl-4 text-sm leading-7 text-slate-400">{t.disclosure}</p></div>
         <div className="grid gap-3 text-sm">
           <Link href={localizedPath(lang,"start")}>{t.nav[0]}</Link>
           <Link href={localizedPath(lang,"products")}>{t.nav[1]}</Link>
@@ -117,7 +121,7 @@ export function SiteShell({locale,currentPath,children}:{locale:string;currentPa
           <Link href={legalPath(lang,"ai-transparentnost")}>{t.ai}</Link>
         </div>
       </div>
-      <div className="border-t border-white/10"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-5 text-xs text-slate-500"><span>© DaniniNet</span><span>Koristan sadržaj → poverenje → ponuda → rezultat</span></div></div>
+      <div className="border-t border-white/10"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-5 text-xs text-slate-400"><span>© DaniniNet</span><span>{lang==="de"?"Nützliche Inhalte → Vertrauen → Angebot → Ergebnis":lang==="en"?"Useful content → trust → offer → result":"Koristan sadržaj → poverenje → ponuda → rezultat"}</span></div></div>
     </footer>
   </main>;
 }
