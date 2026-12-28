@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import { notFound } from "next/navigation";
+import "../globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://danininet.daninihub.com";
 
@@ -114,13 +115,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
+export function generateStaticParams(){ return ["sr","de","en"].map(locale=>({locale})); }
+
+export default async function RootLayout({ children, params }: Readonly<{
   children: React.ReactNode;
+  params: Promise<{locale:string}>;
 }>) {
+  const {locale}=await params;
+  if(locale!=="sr"&&locale!=="de"&&locale!=="en")notFound();
   return (
-    <html lang="sr">
+    <html lang={locale}>
       <body>
         <script
           type="application/ld+json"
